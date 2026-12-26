@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: liquidar-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: BYBIT_API_KEY
+        sync: false
+      - key: BYBIT_API_SECRET
+        sync: false
+      - key: BYBIT_TESTNET
+        value: "true"
+      - key: BYBIT_CATEGORY
+        value: "linear"
+      - key: BYBIT_SYMBOL
+        value: "NEARUSDT"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "https://*.vercel.app,http://localhost:5173"
